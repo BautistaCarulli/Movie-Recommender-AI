@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  movie-recommender:
+    build: .
+    container_name: movie-recommender-ai
+    ports:
+      - "8501:8501"
+    environment:
+      - STREAMLIT_SERVER_HEADLESS=true
+      - STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
